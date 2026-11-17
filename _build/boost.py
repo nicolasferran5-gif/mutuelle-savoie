@@ -880,6 +880,15 @@ def process(path, slug, mode, versions, made=()):
             {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]})
     h = h.replace("</head>", "".join('<script type="application/ld+json">' + json.dumps(e, ensure_ascii=False) + "</script>\n" for e in extra) + "</head>", 1)
 
+    # mesure d'audience sans cookie (Vercel Web Analytics) : uniquement sur le site en ligne
+    if mode == "deploy" and "_vercel/insights" not in h:
+        h = h.replace("</head>", '<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>\n'
+                                 '<script defer src="/_vercel/insights/script.js"></script>\n</head>', 1)
+    if "<p>Rappel téléphonique :" in h and "Mesure d'audience :" not in h:
+        h = h.replace("<p>Rappel téléphonique :", "<p>Mesure d'audience : ce site compte ses visites avec Vercel Web Analytics, un outil qui ne dépose "
+                      "aucun cookie. Les données sont anonymes et regroupées (pages vues, site de provenance, pays, type d'appareil) ; "
+                      "elles ne permettent pas de vous identifier.</p>\n    <p>Rappel téléphonique :", 1)
+
     # pied de page : lien « Qui sommes-nous » ; barre d'appel sur mobile
     ml = re.search(r'<li><a href="([^"]*mentions-legales[^"]*)">', h)
     if ml and "Qui sommes-nous</a></li>" not in h:
@@ -902,7 +911,7 @@ def run(out, mode):
     if CFG.THEME == "v2":
         tk = tokens(css); navy = tk["navy"]
         v2 = open(os.path.join(BX, "v2.css"), encoding="utf-8").read().replace("/*TOKENS*/", " ".join(f"--{k}:{v};" for k, v in tk.items()))
-        css += v2
+        css += v2 + getattr(CFG, "EXTRA_CSS", "")   # réglages propres à un site
         os.makedirs(os.path.join(out, "assets", "fonts"), exist_ok=True)
         for f in glob.glob(os.path.join(BX, "fonts", "*.woff2")):
             shutil.copy(f, os.path.join(out, "assets", "fonts"))
@@ -914,8 +923,11 @@ def run(out, mode):
     accent = (tk.get("mustard") if CFG.THEME == "v2" else None) or "#F4C24B"
     if _lum(_hex(accent)) < .35: accent = "#F4C24B"
     logo_bg = tk.get("brand", navy) if CFG.THEME == "v2" else navy
+    if getattr(CFG, "LOGO_COLOR", ""): logo_bg = CFG.LOGO_COLOR   # couleur du logo imposée par le site
+    if getattr(CFG, "LOGO_ACCENT", ""): accent = CFG.LOGO_ACCENT
     versions = {"css": _hash(css), "js": _hash(js), "navy": navy, "accent": accent, "logo_bg": logo_bg}
     versions["sec"] = (tk.get("red") if getattr(CFG, "LOGO_BG", "red") == "teal" else tk.get("teal")) if CFG.THEME == "v2" else "#11A39B"
+    if getattr(CFG, "LOGO_SEC", ""): versions["sec"] = CFG.LOGO_SEC
     if getattr(CFG, "LOGO", ""):
         open(os.path.join(out, "assets", "favicon.svg"), "w").write(logo_svg(logo_bg, accent, "", ' xmlns="http://www.w3.org/2000/svg"', dark=navy, sec=versions["sec"]))
         for f in glob.glob(os.path.join(BX, "icons", "*")):

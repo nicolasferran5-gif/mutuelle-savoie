@@ -318,3 +318,28 @@ var CONFIG = {
     ck.querySelector('[data-ck-reset]').addEventListener('click', function () { boxes.forEach(function (b) { b.checked = false; }); upd(); });
   }
 })();
+
+/* ---- mesure d'audience : événements clés (Vercel Web Analytics, sans cookie) ---- */
+(function () {
+  function track(name, data) { try { if (window.va) window.va('event', { name: name, data: data || {} }); } catch (e) {} }
+  var page = location.pathname;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('tel:') === 0) track('Clic telephone', { page: page });
+    else if (h.indexOf('wa.me') > -1 || h.indexOf('whatsapp') > -1) track('Clic WhatsApp', { page: page });
+    else if (h.indexOf('mailto:') === 0) track('Clic e-mail', { page: page });
+    else if (h.indexOf('wealthwiseconseil.fr') > -1) track('Clic vers WealthWise', { page: page });
+  });
+  document.querySelectorAll('form.lead-form').forEach(function (form) {
+    var origine = form.dataset.origin || 'accueil', vu2 = false, commence = false;
+    form.addEventListener('input', function () { if (!commence) { commence = true; track('Formulaire commence', { page: page, formulaire: origine }); } });
+    new MutationObserver(function () {
+      if (form.dataset.step === '2' && !vu2) { vu2 = true; track('Formulaire etape 2', { page: page, formulaire: origine }); }
+    }).observe(form, { attributes: true, attributeFilter: ['data-step'] });
+    var box = form.closest('.ticket') || form.parentNode, done = box && box.querySelector('.lead-done');
+    if (done) new MutationObserver(function () {
+      if (!done.hidden) track('Demande envoyee', { page: page, formulaire: origine });
+    }).observe(done, { attributes: true, attributeFilter: ['hidden'] });
+  });
+})();
