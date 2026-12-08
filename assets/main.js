@@ -6,7 +6,8 @@ var CONFIG = {
   emailjsService: 'service_b1o3yyd',
   emailjsTemplate: 'template_4z3s4jd',
   preview: !!window.__bxPreview,
-  telephone: '01 87 66 70 31'
+  telephone: '01 87 66 70 31',
+  leadUrl: 'https://www.wealthwiseconseil.fr/api/lead'
 };
 
 (function () {
@@ -74,8 +75,26 @@ var CONFIG = {
         done.querySelector('.ref').textContent = 'Référence de votre demande : ' + ref + (CONFIG.preview ? ' · Aperçu : aucune demande envoyée' : '');
         if (window.gtag) try { gtag('event', 'generate_lead', { site: CONFIG.site }); } catch (e) {}
       }
-      if (CONFIG.preview || !window.emailjs) { setTimeout(ok, 450); return; }
-      emailjs.send(CONFIG.emailjsService, CONFIG.emailjsTemplate, params).then(ok).catch(function () {
+      var lead = {
+        site: CONFIG.site, marque: CONFIG.marque, from_name: nom,
+        entreprise: val('etablissement'), siret: val('siret'),
+        telephone: tel, email: email, type: val('type'), besoin: val('besoin'),
+        salaries: val('salaries'), cp: val('cp'), contrat: val('contrat'),
+        assureur: val('assureur'), echeance: val('echeance'),
+        consentement: consent ? 'OUI, le ' + when + ' (Europe/Paris). Texte accepté : « ' + consentText + ' »' : 'NON : répondre uniquement par e-mail, ne pas appeler.',
+        reference: ref, formulaire: form.dataset.origin || 'accueil',
+        page: location.href, message: val('message'), website: val('website')
+      };
+      if (CONFIG.preview) { setTimeout(ok, 450); return; }
+      function viaEmailjs() {
+        if (!window.emailjs) return Promise.reject();
+        return emailjs.send(CONFIG.emailjsService, CONFIG.emailjsTemplate, params);
+      }
+      Promise.resolve().then(function () {
+        return fetch(CONFIG.leadUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead) });
+      }).then(function (r) {
+        if (!r.ok) throw new Error('lead ' + r.status);
+      }).catch(viaEmailjs).then(ok).catch(function () {
         submit.disabled = false; submit.textContent = orig;
         err('L\'envoi n\'a pas abouti. Réessayez dans un instant, ou appelez le ' + CONFIG.telephone + '.');
       });
