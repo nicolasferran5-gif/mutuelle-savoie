@@ -1,0 +1,68 @@
+# Signale automatiquement les pages nouvelles ou modifiées à Bing, Yandex, Seznam, Naver
+# (protocole IndexNow ; Bing alimente aussi la recherche de ChatGPT et de Copilot).
+# Google n'utilise pas IndexNow : pour Google, passer par Search Console.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+    paths: ["**.html", "sitemap*.xml", ".github/workflows/indexnow.yml"]
+  workflow_dispatch:
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Attendre le déploiement Vercel
+        run: sleep 150
+      - name: Envoyer les adresses à IndexNow
+        env:
+          EVENEMENT: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY'
+          import glob, json, os, re, subprocess, urllib.error, urllib.request
+          HOST = "www.mutuelle-savoie.fr"
+          BASE = "https://" + HOST
+          KEY = "941f982ffc2b70653780e4216d92a6f5"
+          UA = {"User-Agent": "Mozilla/5.0 (compatible; WealthWise-IndexNow/1.0)"}
+          plan = sorted({u for f in glob.glob("sitemap*.xml") for u in re.findall(r"<loc>([^<]+)</loc>", open(f, encoding="utf-8").read()) if u.startswith(BASE)})
+          changed = subprocess.run(["git", "diff", "--name-only", "HEAD~1", "HEAD"], capture_output=True, text=True).stdout.split()
+          # tout le site : lancement manuel, ou première mise en place / modification de ce fichier
+          if os.environ.get("EVENEMENT") == "workflow_dispatch" or ".github/workflows/indexnow.yml" in changed:
+              urls = plan
+          else:
+              urls = []
+              for f in changed:
+                  if not f.endswith(".html") or not os.path.exists(f) or f.startswith(("_", ".")):
+                      continue
+                  if "noindex" in open(f, encoding="utf-8", errors="ignore").read()[:6000]:
+                      continue
+                  chemin = f[:-5]
+                  if chemin == "index":
+                      chemin = ""
+                  elif chemin.endswith("/index"):
+                      chemin = chemin[:-6]
+                  urls.append(f"{BASE}/{chemin}")
+          urls = urls[:10000]
+          print(len(urls), "adresse(s)")
+          for u in urls[:50]:
+              print(" ", u)
+          if not urls:
+              raise SystemExit(0)
+          try:
+              with urllib.request.urlopen(urllib.request.Request(f"{BASE}/{KEY}.txt", headers=UA), timeout=30) as r:
+                  print("Fichier clé :", r.status, repr(r.read(100).decode(errors="ignore")))
+          except Exception as ex:
+              print("Fichier clé inaccessible :", ex)
+          body = json.dumps({"host": HOST, "key": KEY, "keyLocation": f"{BASE}/{KEY}.txt", "urlList": urls}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body, headers={"Content-Type": "application/json; charset=utf-8", **UA})
+          try:
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  print("Réponse IndexNow :", r.status)
+          except urllib.error.HTTPError as ex:
+              print("Réponse IndexNow :", ex.code, ex.read()[:500].decode(errors="ignore"))
+              raise SystemExit(1)
+          PY
