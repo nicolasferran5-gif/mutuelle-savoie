@@ -362,3 +362,43 @@ var CONFIG = {
     }).observe(done, { attributes: true, attributeFilter: ['hidden'] });
   });
 })();
+
+/* ---- Google : bouton « Ajouter aux sources préférées » (pied de page + fin d'article) ---- */
+(function () {
+  if (window.__gps) return; window.__gps = 1;
+  function box(theme, txt) {
+    var d = document.createElement('div');
+    d.className = 'gps';
+    d.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px;text-align:center;line-height:1.4';
+    var t = document.createElement('span');
+    t.textContent = txt;
+    t.style.cssText = 'font-size:.95rem';
+    var b = document.createElement('div');
+    b.setAttribute('google-add-preferred-source-btn', '');
+    if (theme) b.setAttribute('data-theme', theme);
+    d.appendChild(t); d.appendChild(b);
+    return d;
+  }
+  var placed = false;
+  var og = document.querySelector('meta[property="og:type"]');
+  var isArticle = (og && og.getAttribute('content') === 'article') || /\/blog\/./.test(location.pathname);
+  var foot = document.querySelector('footer');
+  if (isArticle) {
+    var a = box('', 'Cet article vous a été utile ? Retrouvez nos prochains articles en priorité dans Google.');
+    a.style.margin = '40px auto 8px'; a.style.padding = '18px 20px'; a.style.maxWidth = '760px';
+    a.style.border = '1px solid rgba(127,127,127,.25)'; a.style.borderRadius = '12px';
+    var art = document.querySelector('article');
+    if (art) { art.appendChild(a); placed = true; }
+    else if (foot && foot.parentNode) { foot.parentNode.insertBefore(a, foot); placed = true; }
+  }
+  if (foot) {
+    var f = box('dark', 'Retrouvez-nous en priorité dans Google :');
+    f.style.padding = '0 20px 28px'; f.style.color = 'inherit';
+    foot.insertBefore(f, foot.firstChild); placed = true;
+  }
+  if (!placed) return;
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://news.google.com/swg/js/v1/publisher.js';
+  document.head.appendChild(s);
+})();
