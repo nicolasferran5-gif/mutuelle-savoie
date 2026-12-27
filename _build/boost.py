@@ -153,7 +153,7 @@ def step_form(m):
     <div class="bx-step" data-s="1">
       {s1}
       <button type="button" class="btn btn-red bx-next">Continuer</button>
-      <ul class="bx-assure"><li>Gratuit</li><li>Sans engagement</li><li>Réponse sous 24 h ouvrées</li></ul>
+      <ul class="bx-assure"><li>Gratuit</li><li>Sans engagement</li><li>Réponse sous 24 h</li></ul>
     </div>
     <div class="bx-step" data-s="2">
       <p class="bx-step2-title">À qui envoyer l'étude ?</p>
@@ -296,7 +296,7 @@ def situations_block():
 
 
 COMPARE = [
-    ("Nombre d'offres étudiées", "Une seule : la sienne", "Celles de ses partenaires", "Plus de 15 assureurs, sans exclusivité"),
+    ("Nombre d'offres étudiées", "Une seule : la sienne", "Celles de ses partenaires", "Plus de 30 assureurs, sans exclusivité"),
     ("Connaissance de votre convention collective", "Variable selon le conseiller", "Pas de vérification", "Garanties vérifiées ligne par ligne"),
     ("Documents de l'employeur (acte de mise en place, dispenses, notices)", "Modèles fournis, à vous de les adapter", "Non fournis", "Préparés et mis à jour pour vous"),
     ("Négociation du tarif selon votre équipe", "Grille standard", "Tarif affiché, non négociable", "Tarif négocié sur l'âge moyen et les besoins réels"),
@@ -369,7 +369,7 @@ def lexique_main(href):
   <div class="wrap narrow">
     <label class="bx-lex-search"><span>Chercher un mot</span><input type="text" data-lex placeholder="Portabilité, dispense, tranche A…" autocomplete="off"></label>
     <dl class="bx-lex">{dl}</dl>
-    <p class="bx-lex-empty" hidden>Aucun mot ne correspond. Posez-nous la question : nous répondons sous 24 h ouvrées.</p>
+    <p class="bx-lex-empty" hidden>Aucun mot ne correspond. Posez-nous la question : nous répondons sous 24 h.</p>
     <p style="margin-top:28px"><a class="btn btn-red" href="{href('devis')}">Poser ma question à un conseiller</a></p>
   </div>
 </section>
@@ -836,7 +836,7 @@ def process(path, slug, mode, versions, made=()):
                           "".join(f'<li><a href="#{i_}">{_html.escape(t, quote=False)}</a></li>' for i_, t in heads) + "</ol></nav>")
             pos = [x.start() for x in re.finditer(r"<h2", body)]
             if len(pos) >= 3:
-                cta = (f'<div class="bx-inline"><p>Votre contrat couvre-t-il ce cas ?<small>Un conseiller le vérifie gratuitement et vous répond sous 24 h ouvrées.</small></p>'
+                cta = (f'<div class="bx-inline"><p>Votre contrat couvre-t-il ce cas ?<small>Un conseiller le vérifie gratuitement et vous répond sous 24 h.</small></p>'
                        f'<a class="btn" href="#etude">Faire vérifier mon contrat</a></div>\n    ')
                 body = body[:pos[2]] + cta + body[pos[2]:]
             h = h[:i] + brief + body + h[j:]
@@ -1018,7 +1018,7 @@ def run(out, mode):
     L = [f"# {CFG.BRAND}", "", f"> {home[2]}", "",
          f"{CFG.BRAND} est la marque de WealthWise Conseil consacrée à la mutuelle d'entreprise et à la prévoyance {CFG.PUBLIC} ({CFG.CONVENTION}). "
          "WealthWise Conseil est un cabinet de courtage en assurance indépendant, immatriculé à l'ORIAS sous le n° 24000251, fondé par Nicolas Ferran. "
-         "Le cabinet compare plus de 15 assureurs ; l'étude est gratuite et sans engagement, la rémunération est une commission versée par l'assureur.", "",
+         "Le cabinet compare plus de 30 assureurs ; l'étude est gratuite et sans engagement, la rémunération est une commission versée par l'assureur.", "",
          "Contact : 01 87 66 70 31, contact@wealthwiseconseil.fr. Demande d'étude : " + url("devis"), "",
          "Les contenus peuvent être cités avec un lien vers la page d'origine. Les chiffres sont ceux de l'année indiquée dans chaque page.", "",
          "## Pages principales", ""]

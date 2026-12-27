@@ -71,7 +71,7 @@ var CONFIG = {
       function ok() {
         form.hidden = true;
         var done = box.querySelector('.lead-done'); done.hidden = false;
-        if (!consent) done.querySelector('.done-text').textContent = 'Un conseiller vous répond par e-mail sous 24 h ouvrées avec les premières pistes.';
+        if (!consent) done.querySelector('.done-text').textContent = 'Un conseiller vous répond par e-mail sous 24 h avec les premières pistes.';
         done.querySelector('.ref').textContent = 'Référence de votre demande : ' + ref + (CONFIG.preview ? ' · Aperçu : aucune demande envoyée' : '');
         if (window.gtag) try { gtag('event', 'generate_lead', { site: CONFIG.site }); } catch (e) {}
       }

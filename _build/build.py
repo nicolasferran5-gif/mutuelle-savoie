@@ -191,7 +191,7 @@ def lead_form(origin, title="Demande d'étude", type_default=None):
   <div class="lead-done" hidden>
     <span class="t-label" style="color:var(--teal)">Demande enregistrée</span>
     <h3>Merci, c'est noté.</h3>
-    <p class="done-text">Un conseiller vous rappelle sous 24 h ouvrées avec les premières pistes. {SITE_DONE_TXT}</p>
+    <p class="done-text">Un conseiller vous rappelle sous 24 h avec les premières pistes. {SITE_DONE_TXT}</p>
     <p class="ref"></p>
   </div>
 </div>"""
@@ -201,7 +201,7 @@ def insurers_block():
     tiles = "".join(f'<div><img src="{A("assets/assureurs/" + f + ".png")}" alt="{n}" loading="lazy" width="140" height="42"></div>' for f, n in INSURERS)
     return f"""<section class="band bg-cream2">
   <div class="wrap">
-    <div class="sec-head"><span class="t-label">On compare pour vous</span><h2>Plus de 15 assureurs mis en concurrence</h2><p>Mutuelles, institutions de prévoyance, assureurs : nous travaillons avec plusieurs organismes, sans obligation d'exclusivité, {SITE_INSURERS_TXT}</p></div>
+    <div class="sec-head"><span class="t-label">On compare pour vous</span><h2>Plus de 30 assureurs mis en concurrence</h2><p>Mutuelles, institutions de prévoyance, assureurs : nous travaillons avec plusieurs organismes, sans obligation d'exclusivité, {SITE_INSURERS_TXT}</p></div>
     <div class="insurers">{tiles}</div>
   </div>
 </section>"""
@@ -282,7 +282,7 @@ def photo_ill(pid, alt):
 
 def proof_band():
     items = [("ORIAS 24000251", "Courtier en assurance immatriculé, sous le contrôle de l'ACPR"),
-             ("15+ assureurs", "Mis en concurrence pour chaque étude, sans exclusivité"),
+             ("30+ assureurs", "Mis en concurrence pour chaque étude, sans exclusivité"),
              ("15 min", "Réponse garantie sur le WhatsApp de vos salariés, en semaine"),
              ("0 €", "Étude et comparatif gratuits, sans engagement")]
     cells = "".join(f'<div><strong>{a}</strong><span>{b}</span></div>' for a, b in items)
@@ -428,7 +428,7 @@ def article_page(a):
 </article>
 <section class="band bg-mustard">
   <div class="wrap split">
-    <div class="sec-head" style="margin:0"><span class="t-label">Étude gratuite</span><h2>Votre contrat est-il à jour ?</h2><p style="color:var(--ink)">Un conseiller vérifie gratuitement votre mutuelle et votre prévoyance, et vous rappelle sous 24 h ouvrées.</p></div>
+    <div class="sec-head" style="margin:0"><span class="t-label">Étude gratuite</span><h2>Votre contrat est-il à jour ?</h2><p style="color:var(--ink)">Un conseiller vérifie gratuitement votre mutuelle et votre prévoyance, et vous rappelle sous 24 h.</p></div>
     {lead_form('blog-' + a['slug'][:20], "Demande d'étude")}
   </div>
 </section>
