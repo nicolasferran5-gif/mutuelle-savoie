@@ -124,8 +124,8 @@ PAGES["index"] = (
       <ul class="hero-proofs">
         <li>{check()}Un conseiller dédié qui connaît les conventions des stations</li>
         <li>{check()}Un WhatsApp pour vos saisonniers : réponse en 15 minutes</li>
-        <li>{check()}Plus de 15 assureurs comparés, sans exclusivité</li>
-        <li>{check()}Étude gratuite, rappel sous 24 h ouvrées, sans engagement</li>
+        <li>{check()}Plus de 30 assureurs comparés, sans exclusivité</li>
+        <li>{check()}Étude gratuite, rappel sous 24 h, sans engagement</li>
       </ul>
     </div>
     {lead_form('accueil')}
@@ -144,7 +144,7 @@ PAGES["index"] = (
     </div>
     <div class="rules" style="color:var(--ink)">
       <div class="rule"><span class="tag">avant la saison</span><h3>Tout est prêt</h3><p>Décision de l'employeur à jour, formulaires de dispense, kit d'arrivée : vos saisonniers sont affiliés ou dispensés dès le premier jour.</p></div>
-      <div class="rule"><span class="tag">pendant la saison</span><span class="num">15 min</span><h3>Un WhatsApp pour vos équipes</h3><p>Une ligne dédiée à vos salariés, réponse garantie en 15 minutes en semaine. Pour vous : rappel sous 24 h ouvrées.</p></div>
+      <div class="rule"><span class="tag">pendant la saison</span><span class="num">15 min</span><h3>Un WhatsApp pour vos équipes</h3><p>Une ligne dédiée à vos salariés, réponse garantie en 15 minutes en semaine. Pour vous : rappel sous 24 h.</p></div>
       <div class="rule"><span class="tag">en fin de saison</span><h3>Les départs gérés</h3><p>Portabilité mentionnée, assureur prévenu, saisonnier informé : il reste couvert jusqu'à la saison suivante s'il touche le chômage.</p></div>
       <div class="rule"><span class="tag">entre deux saisons</span><h3>Le bon prix</h3><p>L'intersaison est le bon moment pour remettre les assureurs en concurrence, à garanties au moins égales.</p></div>
     </div>
@@ -401,7 +401,7 @@ PAGES["obligations-montagne"] = (
     <h2>Ce que nous faisons concrètement</h2>
     <ul>
       <li><strong>Avant la saison</strong> : audit de conformité, décision de l'employeur à jour, kit d'arrivée des saisonniers.</li>
-      <li><strong>Un comparatif chiffré</strong> sur plus de 15 assureurs, organismes recommandés compris.</li>
+      <li><strong>Un comparatif chiffré</strong> sur plus de 30 assureurs, organismes recommandés compris.</li>
       <li><strong>Pendant la saison</strong> : affiliations, dispenses, versements santé, WhatsApp dédié avec réponse en 15 minutes.</li>
       <li><strong>En fin de saison</strong> : portabilité, sorties déclarées, préparation de la saison suivante.</li>
     </ul>
@@ -529,7 +529,7 @@ PAGES["outils"] = (
 # ---------------------------------------------------------------- DEVIS
 PAGES["devis"] = (
     "Demande d'étude gratuite · Bonne Cordée",
-    "Demandez une étude gratuite de la mutuelle et de la prévoyance de votre entreprise de montagne. Rappel sous 24 h ouvrées.",
+    "Demandez une étude gratuite de la mutuelle et de la prévoyance de votre entreprise de montagne. Rappel sous 24 h.",
     {"@context": "https://schema.org", "@graph": [ORG_LD]},
     "devis",
     f"""<section class="hero">
@@ -539,7 +539,7 @@ PAGES["devis"] = (
       <h1 class="hero-h1"><span class="l1">Demande d'étude mutuelle et prévoyance pour votre entreprise de montagne :</span>
       <span class="l2 relief-red">Préparons<br>la saison.</span>
       <span class="l3">15 minutes suffisent.</span></h1>
-      <p class="hero-lead">Remplissez la fiche : un conseiller WealthWise Conseil vous répond sous 24 h ouvrées, par téléphone, en visio ou sur WhatsApp.</p>
+      <p class="hero-lead">Remplissez la fiche : un conseiller WealthWise Conseil vous répond sous 24 h, par téléphone, en visio ou sur WhatsApp.</p>
       <ul class="hero-proofs">
         <li>{check()}Ayez sous la main votre contrat actuel et un bulletin de paie</li>
         <li>{check()}Indiquez votre effectif permanent et le nombre de saisonniers</li>
