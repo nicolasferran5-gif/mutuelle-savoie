@@ -201,7 +201,7 @@ def insurers_block():
     tiles = "".join(f'<div><img src="{A("assets/assureurs/" + f + ".png")}" alt="{n}" loading="lazy" width="140" height="42"></div>' for f, n in INSURERS)
     return f"""<section class="band bg-cream2">
   <div class="wrap">
-    <div class="sec-head"><span class="t-label">On compare pour vous</span><h2>Plus de 30 assureurs mis en concurrence</h2><p>Mutuelles, institutions de prévoyance, assureurs : nous travaillons avec plusieurs organismes, sans obligation d'exclusivité, {SITE_INSURERS_TXT}</p></div>
+    <div class="sec-head"><span class="t-label">On compare pour vous</span><h2>30 assureurs mis en concurrence</h2><p>Mutuelles, institutions de prévoyance, assureurs : nous travaillons avec plusieurs organismes, sans obligation d'exclusivité, {SITE_INSURERS_TXT}</p></div>
     <div class="insurers">{tiles}</div>
   </div>
 </section>"""
@@ -282,7 +282,7 @@ def photo_ill(pid, alt):
 
 def proof_band():
     items = [("ORIAS 24000251", "Courtier en assurance immatriculé, sous le contrôle de l'ACPR"),
-             ("30+ assureurs", "Mis en concurrence pour chaque étude, sans exclusivité"),
+             ("30 assureurs", "Mis en concurrence pour chaque étude, sans exclusivité"),
              ("15 min", "Réponse garantie sur le WhatsApp de vos salariés, en semaine"),
              ("0 €", "Étude et comparatif gratuits, sans engagement")]
     cells = "".join(f'<div><strong>{a}</strong><span>{b}</span></div>' for a, b in items)

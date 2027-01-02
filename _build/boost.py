@@ -296,7 +296,7 @@ def situations_block():
 
 
 COMPARE = [
-    ("Nombre d'offres étudiées", "Une seule : la sienne", "Celles de ses partenaires", "Plus de 30 assureurs, sans exclusivité"),
+    ("Nombre d'offres étudiées", "Une seule : la sienne", "Celles de ses partenaires", "30 assureurs, sans exclusivité"),
     ("Connaissance de votre convention collective", "Variable selon le conseiller", "Pas de vérification", "Garanties vérifiées ligne par ligne"),
     ("Documents de l'employeur (acte de mise en place, dispenses, notices)", "Modèles fournis, à vous de les adapter", "Non fournis", "Préparés et mis à jour pour vous"),
     ("Négociation du tarif selon votre équipe", "Grille standard", "Tarif affiché, non négociable", "Tarif négocié sur l'âge moyen et les besoins réels"),
@@ -1018,7 +1018,7 @@ def run(out, mode):
     L = [f"# {CFG.BRAND}", "", f"> {home[2]}", "",
          f"{CFG.BRAND} est la marque de WealthWise Conseil consacrée à la mutuelle d'entreprise et à la prévoyance {CFG.PUBLIC} ({CFG.CONVENTION}). "
          "WealthWise Conseil est un cabinet de courtage en assurance indépendant, immatriculé à l'ORIAS sous le n° 24000251, fondé par Nicolas Ferran. "
-         "Le cabinet compare plus de 30 assureurs ; l'étude est gratuite et sans engagement, la rémunération est une commission versée par l'assureur.", "",
+         "Le cabinet compare 30 assureurs ; l'étude est gratuite et sans engagement, la rémunération est une commission versée par l'assureur.", "",
          "Contact : 01 87 66 70 31, contact@wealthwiseconseil.fr. Demande d'étude : " + url("devis"), "",
          "Les contenus peuvent être cités avec un lien vers la page d'origine. Les chiffres sont ceux de l'année indiquée dans chaque page.", "",
          "## Pages principales", ""]

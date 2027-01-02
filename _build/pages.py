@@ -25,7 +25,7 @@ def value_block(prix_txt):
   <div class="wrap">
     <div class="sec-head" style="max-width:52em"><span class="t-label">Avec Bonne Cordée</span><h2 class="relief-red">Ce que vous gagnez à nous confier votre dossier</h2><p>{prix_txt}</p></div>
     <div class="rules" style="color:var(--ink)">
-      <div class="rule"><span class="tag">votre budget</span><span class="num">15+</span><h3>Assureurs mis en concurrence</h3><p>Assureurs recommandés compris. Pour chaque offre : le montant par salarié, la part employeur, le coût annuel, et l'écart avec votre contrat actuel, en euros.</p></div>
+      <div class="rule"><span class="tag">votre budget</span><span class="num">30</span><h3>Assureurs mis en concurrence</h3><p>Assureurs recommandés compris. Pour chaque offre : le montant par salarié, la part employeur, le coût annuel, et l'écart avec votre contrat actuel, en euros.</p></div>
       <div class="rule"><span class="tag">votre sécurité</span><h3>Zéro risque employeur</h3><p>Si votre contrat est en dessous des garanties de votre convention, c'est vous qui payez la différence en cas de décès, d'invalidité ou d'arrêt long. Nous vérifions chaque ligne avant de signer.</p></div>
       <div class="rule"><span class="tag">votre temps</span><h3>Zéro paperasse</h3><p>Entrées et sorties de saison, dispenses, versement santé, portabilité entre deux saisons : nous gérons tout.</p></div>
       <div class="rule"><span class="tag">vos équipes</span><span class="num">15 min</span><h3>Une réponse sur WhatsApp</h3><p>Une ligne dédiée à vos salariés, réponse garantie en 15 minutes en semaine, et un conseiller qui suit les arrêts de travail avec l'assureur.</p></div>
@@ -124,7 +124,7 @@ PAGES["index"] = (
       <ul class="hero-proofs">
         <li>{check()}Un conseiller dédié qui connaît les conventions des stations</li>
         <li>{check()}Un WhatsApp pour vos saisonniers : réponse en 15 minutes</li>
-        <li>{check()}Plus de 30 assureurs comparés, sans exclusivité</li>
+        <li>{check()}30 assureurs comparés, sans exclusivité</li>
         <li>{check()}Étude gratuite, rappel sous 24 h, sans engagement</li>
       </ul>
     </div>
@@ -401,7 +401,7 @@ PAGES["obligations-montagne"] = (
     <h2>Ce que nous faisons concrètement</h2>
     <ul>
       <li><strong>Avant la saison</strong> : audit de conformité, décision de l'employeur à jour, kit d'arrivée des saisonniers.</li>
-      <li><strong>Un comparatif chiffré</strong> sur plus de 30 assureurs, organismes recommandés compris.</li>
+      <li><strong>Un comparatif chiffré</strong> sur 30 assureurs, organismes recommandés compris.</li>
       <li><strong>Pendant la saison</strong> : affiliations, dispenses, versements santé, WhatsApp dédié avec réponse en 15 minutes.</li>
       <li><strong>En fin de saison</strong> : portabilité, sorties déclarées, préparation de la saison suivante.</li>
     </ul>
